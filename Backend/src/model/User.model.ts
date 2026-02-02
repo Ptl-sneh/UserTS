@@ -1,18 +1,8 @@
 import mongoose, {Document, Schema, Types, model} from 'mongoose';
+import type {IUser} from '@/interfaces/IuserModel.ts';
 
-export interface User extends Document{
-    name : string,
-    email:string,
-    password:string,
-    status : String,
-    roles : Types.ObjectId,
-    hobbies : string[],
-    isDeleted : Boolean,
-    deletedAt : Date,
 
-}
-
-const userSchema : Schema<User> = new mongoose.Schema<User>({
+const userSchema : Schema<IUser> = new mongoose.Schema<IUser>({
     name : {
         type : String,
         required : true
@@ -35,8 +25,8 @@ const userSchema : Schema<User> = new mongoose.Schema<User>({
         type : [String]
     },
     roles : {
-        role : mongoose.Schema.Types.ObjectId,
-        ref : 'role'
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Role'
     },
     isDeleted: {
         type : Boolean,
@@ -51,4 +41,4 @@ const userSchema : Schema<User> = new mongoose.Schema<User>({
     {timestamps : true}
 );
 
-export const userModel = mongoose.model<User>('User',userSchema);
+export const userModel = mongoose.model<IUser>('User',userSchema);

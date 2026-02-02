@@ -1,14 +1,7 @@
 import mongoose, {Document, Schema, model, Types} from "mongoose";
+import type {IRole} from '@/interfaces/IroleModel.ts'
 
-export interface Role extends Document{
-    rolename : string,
-    permissions : Types.ObjectId[],
-    isDeleted : Boolean,
-    deletedAt : Date,
-    status : String
-}
-
-const roleSchema : Schema<Role> = new mongoose.Schema<Role>({
+const roleSchema : Schema<IRole> = new mongoose.Schema<IRole>({
     rolename : {
         type : String,
         required : true,
@@ -16,7 +9,7 @@ const roleSchema : Schema<Role> = new mongoose.Schema<Role>({
     },
     permissions:[{
         type : mongoose.Schema.Types.ObjectId,
-        ref : 'module'
+        ref : 'Module'
     }],
     status:{
         type : String,
@@ -33,4 +26,4 @@ const roleSchema : Schema<Role> = new mongoose.Schema<Role>({
     }
 },{timestamps : true})
 
-export const roleModel = mongoose.model<Role>('Role',roleSchema);
+export const roleModel = mongoose.model<IRole>('Role',roleSchema);
