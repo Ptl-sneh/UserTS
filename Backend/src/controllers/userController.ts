@@ -1,5 +1,4 @@
 import type { Request, Response } from "express";
-import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
 import { userModel as User } from "../model/User.model.ts";
 import { roleModel as Role } from "../model/Role.model.ts";
