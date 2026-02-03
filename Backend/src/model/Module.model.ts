@@ -1,20 +1,24 @@
-import mongoose, {Schema ,model} from 'mongoose';
-import type {IModule} from '@/interfaces/ImoduleModel.ts';
+import mongoose, { Schema } from 'mongoose';
+import type { IModule } from '../interfaces/ImoduleModel.ts';
 
-const moduleSchema : Schema<IModule> = new mongoose.Schema<IModule>({
-    modulename:{
-        type : String,
-        required : true
+const moduleSchema: Schema<IModule> = new mongoose.Schema<IModule>(
+    {
+        moduleName: {
+            type: String,
+            required: true,
+            trim: true
+        },
+        actions: {
+            type: String,
+            required: true,
+            trim: true
+        },
+        isActive: {
+            type: Boolean,
+            default: true
+        }
     },
-    actions: {
-        type : String,
-        required : true
-    },
-    status : {
-        type : String,
-        enum : ['active','inactive'],
-        default : 'active'
-    }
-})
+    { timestamps: true }
+);
 
-export const moduleModel = mongoose.model<IModule>('Module',moduleSchema);
+export const moduleModel = mongoose.model<IModule>('Module', moduleSchema);

@@ -4,6 +4,7 @@ import jwt from "jsonwebtoken";
 import type { Request, Response } from "express";
 import dotenv from "dotenv";
 import { getUserAuthorization } from "../services/authservice.ts";
+import { Error } from "mongoose";
 
 dotenv.config();
 
@@ -66,11 +67,11 @@ export const login = async (req: Request, res: Response) => {
       },
     });
 
-  } catch (error: any) {
+  } catch (error) {
     console.error("Login error:", error);
     res.status(500).json({
       message: "Server error during login",
-      error: error.message,
+      error: error instanceof Error ? error.message : "Unknown error",
     });
   }
 };

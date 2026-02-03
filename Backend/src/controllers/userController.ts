@@ -121,15 +121,18 @@ export const getUserById = async (
   res: Response,
 ): Promise<void> => {
   try {
-    const user = (await User.findOne({
-      _id: req.params.id,
-      isDeleted: false,
-    }).populate({
+    const id = req.params.id;
+    if (!id){
+      res.status(400).json({message : "User ID is required"});
+      return;
+    }
+
+    const user = (await User.findById(id).populate({
       path: "roles",
       select: "name status permissions",
-    })) as any;
+    }));
 
-    if (!user) {
+    if (!user || user.isDeleted) {
       res.status(404).json({ message: "User not found" });
       return;
     }

@@ -1,7 +1,7 @@
-import {Document} from 'mongoose';
+import { Document } from 'mongoose';
 
-export interface IModule extends Document{
-    modulename : string,
-    actions : string,
-    status : string
+export interface IModule extends Document {
+  moduleName: string;
+  actions: string;
+  isActive: boolean;
 }

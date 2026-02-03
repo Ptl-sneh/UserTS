@@ -6,14 +6,16 @@ import {
   updateUser,
   deleteUser,
 } from "../controllers/userController.ts";
+import { protect } from '../middlewares/authmiddleware.ts';
+import { checkPermission } from '../middlewares/permissionmiddleware.ts'
 
 const router = express.Router();
 
 // User CRUD routes
-router.post("/users", createUser);
-router.get("/users", getUsers);
-router.get("/users/:id", getUserById);
-router.put("/users/:id", updateUser);
-router.delete("/users/:id", deleteUser);
+router.post("/",protect, checkPermission('UserManagement', 'create'), createUser);
+router.get("/",protect, checkPermission('UserManagement', 'read'), getUsers);
+router.get("/:id",protect, checkPermission('UserManagement', 'read'), getUserById);
+router.put("/:id",protect, checkPermission('UserManagement', 'update'), updateUser);
+router.delete("/:id",protect, checkPermission('UserManagement', 'delete'), deleteUser);
 
 export default router;

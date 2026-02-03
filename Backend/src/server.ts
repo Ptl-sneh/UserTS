@@ -4,6 +4,7 @@ import cors from "cors";
 import { connectDb } from "./config/db.ts";
 import authRoute from "./routes/authRoute.ts";
 import userRoute from "./routes/userRoute.ts";
+import roleRoute from './routes/roleRoute.ts';
 
 dotenv.config();
 
@@ -15,7 +16,8 @@ connectDb();
 
 // Routes
 app.use("/api/auth", authRoute);
-app.use("/api", userRoute);
+app.use("/api/users", userRoute);
+app.use("/api/roles",roleRoute);
 
 app.get("/", (req, res) => {
   res.send("Server is running");

@@ -1,29 +1,23 @@
-import mongoose, { Document, Schema, Types, model } from "mongoose";
+import mongoose, { Schema } from "mongoose";
 import type { IUser } from "../interfaces/IuserModel.ts";
 
 const userSchema: Schema<IUser> = new mongoose.Schema<IUser>(
-  {
+    {
     name: {
       type: String,
       required: true,
+      trim: true,
     },
     email: {
       type: String,
       required: true,
       unique: true,
+      lowercase: true,
+      trim: true,
     },
     password: {
       type: String,
       required: true,
-    },
-    status: {
-      type: String,
-      enum: ["active", "inactive"],
-      default: "active",
-    },
-    hobbies: {
-      type: [String],
-      default: [],
     },
     roles: [
       {
@@ -31,6 +25,15 @@ const userSchema: Schema<IUser> = new mongoose.Schema<IUser>(
         ref: "Role",
       },
     ],
+    hobbies: {
+      type: [String],
+      default: [],
+    },
+    status: {
+      type: String,
+      enum: ["Active", "Inactive"],
+      default: "Active",
+    },
     isDeleted: {
       type: Boolean,
       default: false,
@@ -40,7 +43,7 @@ const userSchema: Schema<IUser> = new mongoose.Schema<IUser>(
       default: null,
     },
   },
-  { timestamps: true },
+  { timestamps: true }
 );
 
 export const userModel = mongoose.model<IUser>("User", userSchema);

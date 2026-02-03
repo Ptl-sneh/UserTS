@@ -1,8 +1,7 @@
 import { Types } from "mongoose";
 import { userModel as User } from "../model/User.model.ts";
 
-/* Types  */
-
+/* Types */
 export interface AggregatedPermission {
   moduleName: string;
   actions: string[];
@@ -14,11 +13,9 @@ export interface UserAuthorization {
 }
 
 /* Service function */
-
 export async function getUserAuthorization(
   userId: Types.ObjectId
 ): Promise<UserAuthorization> {
-
   const userPermissions = await User.aggregate([
     { $match: { _id: userId } },
 
@@ -37,7 +34,7 @@ export async function getUserAuthorization(
 
     {
       $match: {
-        "roleDetails.status": "active",
+        "roleDetails.status": "Active",
         "roleDetails.isDeleted": false,
       },
     },
@@ -68,7 +65,7 @@ export async function getUserAuthorization(
           userId: "$_id",
           moduleName: "$moduleDetails.moduleName",
         },
-        actions: { $addToSet: "$moduleDetails.actions" },
+        actions: { $addToSet: "$moduleDetails.action" },
         roleNames: { $addToSet: "$roleDetails.name" },
       },
     },
@@ -87,8 +84,9 @@ export async function getUserAuthorization(
     },
   ]);
 
-  /* Normalize output */
+  console.log(userPermissions);
 
+  /* Normalize output */
   if (!userPermissions.length) {
     return { roles: [], permissions: [] };
   }
