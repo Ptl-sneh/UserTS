@@ -1,9 +1,9 @@
-import {Document, Types} from 'mongoose';
+import { Document, Types } from "mongoose";
 
-export interface IRole extends Document{
-    rolename : string,
-    permissions : Types.ObjectId[],
-    isDeleted : Boolean,
-    deletedAt : Date,
-    status : String
+export interface IRole extends Document {
+    rolename: string;
+    permissions: Types.ObjectId[];
+    isDeleted: boolean;
+    deletedAt: Date | null;
+    status: string;
 }

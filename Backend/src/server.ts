@@ -1,10 +1,9 @@
-import express from 'express';
-import dotenv from 'dotenv';
-import cors from 'cors';
-import { connectDb } from './config/db.ts'
-import { userModel } from './model/User.model.ts';
-import { roleModel } from './model/Role.model.ts';
-import { moduleModel } from './model/Module.model.ts';
+import express from "express";
+import dotenv from "dotenv";
+import cors from "cors";
+import { connectDb } from "./config/db.ts";
+import authRoute from "./routes/authRoute.ts";
+import userRoute from "./routes/userRoute.ts";
 
 dotenv.config();
 
@@ -14,10 +13,16 @@ app.use(express.json());
 
 connectDb();
 
-app.get('/', (req, res) => {
-    res.send("Server is running");
+// Routes
+app.use("/api/auth", authRoute);
+app.use("/api", userRoute);
+
+app.get("/", (req, res) => {
+  res.send("Server is running");
 });
 
-app.listen(process.env.PORT, () => {
-    console.log(`Server is running on port http://localhost:${process.env.PORT}`);
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log(`Server is running on port http://localhost:${PORT}`);
 });

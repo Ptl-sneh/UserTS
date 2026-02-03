@@ -1,7 +1,8 @@
 import express from "express";
+import { login } from "../controllers/authController.ts";
+
 const router = express.Router();
-const { login } = require("../controllers/authcontroller");
 
 router.post("/login", login);
 
-module.exports = router;
+export default router;

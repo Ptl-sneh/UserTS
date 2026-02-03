@@ -1,44 +1,46 @@
-import mongoose, {Document, Schema, Types, model} from 'mongoose';
-import type {IUser} from '@/interfaces/IuserModel.ts';
+import mongoose, { Document, Schema, Types, model } from "mongoose";
+import type { IUser } from "../interfaces/IuserModel.ts";
 
-
-const userSchema : Schema<IUser> = new mongoose.Schema<IUser>({
-    name : {
-        type : String,
-        required : true
+const userSchema: Schema<IUser> = new mongoose.Schema<IUser>(
+  {
+    name: {
+      type: String,
+      required: true,
     },
-    email : {
-        type : String,
-        required : true,
-        unique : true
+    email: {
+      type: String,
+      required: true,
+      unique: true,
     },
-    password : {
-        type:String,
-        required : true
+    password: {
+      type: String,
+      required: true,
     },
-    status:{
-        type : String,
-        enum : ['active','inactive'],
-        default : 'active'
+    status: {
+      type: String,
+      enum: ["active", "inactive"],
+      default: "active",
     },
-    hobbies : {
-        type : [String]
+    hobbies: {
+      type: [String],
+      default: [],
     },
-    roles : {
+    roles: [
+      {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'Role'
-    },
+        ref: "Role",
+      },
+    ],
     isDeleted: {
-        type : Boolean,
-        default : false
+      type: Boolean,
+      default: false,
     },
     deletedAt: {
-        type : Date,
-        default : null 
+      type: Date,
+      default: null,
     },
-
-},
-    {timestamps : true}
+  },
+  { timestamps: true },
 );
 
-export const userModel = mongoose.model<IUser>('User',userSchema);
+export const userModel = mongoose.model<IUser>("User", userSchema);
